@@ -19,7 +19,7 @@ const AddEmployee = () => {
 
   useEffect(() => {
     axios
-      .get("http://localhost:5000/auth/category")
+      .get("https://employee-management-system-application-backend.vercel.app/auth/category")
       .then((result) => {
         if (result.data.Status) {
           setCategory(result.data.Result);
@@ -60,7 +60,7 @@ const AddEmployee = () => {
     formData.append("category_id", employee.category_id);
 
     axios
-      .post("http://localhost:5000/auth/add_employee", formData)
+      .post("https://employee-management-system-application-backend.vercel.app/auth/add_employee", formData)
       .then((result) => {
         if (result.data.Status) {
           navigate("/dashboard/employee");

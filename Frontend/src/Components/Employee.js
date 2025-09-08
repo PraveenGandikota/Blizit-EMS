@@ -8,7 +8,7 @@ const Employee = () => {
 
   useEffect(() => {
     axios
-      .get("http://localhost:5000/auth/employee")
+      .get("https://employee-management-system-application-backend.vercel.app/auth/employee")
       .then((result) => {
         if (result.data.Status) {
           setEmployee(result.data.Result);
@@ -20,7 +20,7 @@ const Employee = () => {
   }, []);
 
   const handleDelete = (id) => {
-    axios.delete(`http://localhost:5000/auth/delete_employee/${id}`)
+    axios.delete(`https://employee-management-system-application-backend.vercel.app/auth/delete_employee/${id}`)
       .then(result => {
         if (result.data.Status) {
           setEmployee(prevEmployees => prevEmployees.filter(emp => emp.id !== id)); // Update state instead of reloading
@@ -58,7 +58,7 @@ const Employee = () => {
                 <td>{e.name}</td>
                 <td>
                   <img
-                    src={`http://localhost:3000/Images/` + e.image}
+                    src={`https://employee-management-system-aplication.netlify.app/Images/` + e.image}
                     className="employee-image"
                     alt="Profile"
                   />

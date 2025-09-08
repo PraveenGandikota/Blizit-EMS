@@ -18,7 +18,7 @@ const Dashboard = () => {
   }, []);
 
   const handleLogout = () => {
-    axios.get("http://localhost:5000/auth/logout").then((result) => {
+    axios.get("https://employee-management-system-application-backend.vercel.app/auth/logout").then((result) => {
       if (result.data.Status) {
         localStorage.removeItem("valid");
         navigate("/adminlogin");

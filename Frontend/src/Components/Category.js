@@ -8,7 +8,7 @@ const Category = () => {
 
   useEffect(() => {
     axios
-      .get("http://localhost:5000/auth/category")
+      .get("https://employee-management-system-application-backend.vercel.app/auth/category")
       .then((result) => {
         if (result.data.Status) {
           setCategory(result.data.Result);

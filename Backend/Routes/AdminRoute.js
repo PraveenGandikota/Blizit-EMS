@@ -2,8 +2,8 @@ import express from 'express'
 import db from '../utils/db.js'
 import jwt from 'jsonwebtoken'
 import bcrypt from 'bcrypt'
-import multer from 'multer'
-import path from'path'
+//import multer from 'multer'
+//import path from'path'
 
 const router = express.Router()
 
@@ -11,6 +11,7 @@ router.post('/adminlogin', (req, res) => {
     const sql = 'SELECT * FROM users WHERE username = ? AND password = ?';
     
     db.query(sql, [req.body.username, req.body.password], (err, result) => {
+        console.error("Database Query Error:", err);
         if (err) return res.json({ loginStatus: false, Error: 'Query Error' });
 
         if (result.length > 0) {
@@ -45,24 +46,48 @@ router.post('/add_category', (req, res) => {
 });
 
 
-// image upload 
-const storage = multer.diskStorage({
-    destination: (req, file, cb) => {
-        cb(null, 'public/Images')
-    },
-    filename: (req, file, cb) => {
-        cb(null, file.fieldname + "_" + Date.now() + path.extname(file.originalname))
-    }
-})
-const upload = multer({
-    storage: storage
-})
-// end imag eupload 
+// // image upload 
+// const storage = multer.diskStorage({
+//     destination: (req, file, cb) => {
+//         cb(null, 'public/Images')
+//     },
+//     filename: (req, file, cb) => {
+//         cb(null, file.fieldname + "_" + Date.now() + path.extname(file.originalname))
+//     }
+// })
+// const upload = multer({
+//     storage: storage
+// })
+// // end imag eupload 
 
-router.post('/add_employee', upload.single('image'), (req, res) => {
-    // console.log("File Upload Data:", req.file);
-    // console.log("Request Body:", req.body);
+// router.post('/add_employee', upload.single('image'), (req, res) => {
+//     // console.log("File Upload Data:", req.file);
+//     // console.log("Request Body:", req.body);
     
+//     const sql = `INSERT INTO employee 
+//     (name, email, password, address, salary, image, category_id) 
+//     VALUES (?)`;
+
+//     bcrypt.hash(req.body.password, 10, (err, hash) => {
+//         if (err) return res.json({ Status: false, Error: "Hashing-Query Error" });
+
+//         const values = [
+//             req.body.name,
+//             req.body.email,
+//             hash, // Hashed password
+//             req.body.address,
+//             req.body.salary, 
+//             req.file ? req.file.filename : null, // Handle if no file is uploaded
+//             req.body.category_id
+//         ];
+
+//         db.query(sql, [values], (err, result) => {
+//             if (err) return res.json({ Status: false, Error: err });
+//             return res.json({ Status: true, Message: "Employee added successfully" });
+//         });
+//     });
+// });
+router.post('/add_employee', (req, res) => {
     const sql = `INSERT INTO employee 
     (name, email, password, address, salary, image, category_id) 
     VALUES (?)`;
@@ -76,7 +101,7 @@ router.post('/add_employee', upload.single('image'), (req, res) => {
             hash, // Hashed password
             req.body.address,
             req.body.salary, 
-            req.file ? req.file.filename : null, // Handle if no file is uploaded
+            "default-image.png", // Set a default image or NULL
             req.body.category_id
         ];
 
@@ -86,6 +111,7 @@ router.post('/add_employee', upload.single('image'), (req, res) => {
         });
     });
 });
+
 
 router.get('/employee', (req, res) => {
     const sql = "SELECT * FROM employee";

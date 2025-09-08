@@ -64,7 +64,7 @@ const Profile = () => {
   useEffect(() => {
     const fetchAdminData = async () => {
       try {
-        const result = await axios.get("http://localhost:5000/auth/profile", { withCredentials: true });
+        const result = await axios.get("https://employee-management-system-application-backend.vercel.app/auth/profile", { withCredentials: true });
         if (result.data.Status) {
           setAdmin(result.data.Result); // Now using only logged-in user data
         }

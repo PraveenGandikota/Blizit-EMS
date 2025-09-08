@@ -20,7 +20,7 @@ const Login = () => {
 
   const handleSubmit = (event) => {
     event.preventDefault();
-    axios.post('http://localhost:5000/auth/adminlogin', values)
+    axios.post("https://employee-management-system-application-backend.vercel.app/auth/adminlogin", values)
       .then((result) => {
         if (result.data.loginStatus) {
           navigate('/dashboard');
@@ -90,9 +90,15 @@ const Login = () => {
           <div className="modal-content" onClick={(e) => e.stopPropagation()}>
             <span className="close" onClick={() => setIsModalOpen(false)}>&times;</span>
             <h3>Login Credentials</h3>
-            <p><strong>Username:</strong> praveen@gmail.com</p> <p>(or)</p>
-            <p><strong>Username:</strong> praveen</p>
+            <p><strong>Username:</strong> praveen@gmail.com (or) praveen</p>
             <p><strong>Password:</strong> 1234</p>
+            {/* <p>There was an issue logging in. Please try again later.</p>
+            <p>If this is a database error, you can proceed to the dashboard.</p> */}
+            <p className="text-gray-700 font-medium"> If this is a database ⚠️ Error: you can proceed to the dashboard.</p>
+
+            <hr></hr>
+            <button onClick={() => navigate('/dashboard')} className="modal-button"> Go to Dashboard </button>
+
           </div>
         </div>
       )}
